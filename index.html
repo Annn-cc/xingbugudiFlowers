@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17382f">
+  <meta name="description" content="星布谷地花种收集册：按禾夏、塔法、星海与全区域整理 14 个花系、96 种花色，带杂交配方、本地收集记忆与好友分享。">
+  <meta property="og:title" content="星布谷地 · 花种收集册">
+  <meta property="og:description" content="14 个花系、96 种花色，带杂交配方和收集进度。点开看看你的花册。">
+  <meta property="og:type" content="website">
+  <title>星布谷地 · 花种收集册</title>
+  <link rel="icon" type="image/png" href="./assets/favicon.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#collection">跳到花种列表</a>
+
+  <header class="hero" id="top">
+    <div class="hero__sky" aria-hidden="true"></div>
+    <nav class="topbar container" aria-label="顶部导航">
+      <a class="brand" href="#top" aria-label="星布谷地花种收集册，回到顶部">
+        <span class="brand__mark" aria-hidden="true">
+          <img src="./assets/flowers/紫霞月季.png" alt="" width="36" height="36">
+        </span>
+        <span class="brand__text">
+          <strong>星布谷地</strong>
+          <small>FLOWER JOURNAL</small>
+        </span>
+      </a>
+      <button class="btn btn--glass btn--small" id="topShareBtn" type="button">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0-12 4.5 4.5M12 3 7.5 7.5M5 13v5.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V13"/></svg>
+        <span>分享花册</span>
+      </button>
+    </nav>
+
+    <div class="hero__inner container">
+      <div class="hero__copy">
+        <p class="eyebrow"><span class="eyebrow__line"></span>PETIT PLANET · 花种图鉴</p>
+        <h1>把星海的花，<br><span>收进一本花册。</span></h1>
+        <p class="hero__lead">从禾夏的第一朵月季，到星海雪季的冰凌花。每点亮一朵，花册都会替你记住它的名字与来处。</p>
+        <div class="hero__pills" aria-label="花册内容">
+          <span><b>14</b> 个花系</span>
+          <span><b>96</b> 种花色</span>
+          <span><b>48</b> 条杂交配方</span>
+        </div>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#collection">
+            <span>开始收集</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </a>
+          <button class="btn btn--ghost" id="heroShareBtn" type="button">分享给好友</button>
+        </div>
+        <p class="hero__hint">
+          <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.4 2.9 8.2 7 9.5 4.1-1.3 7-5.1 7-9.5V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span id="heroHintText">进度只保存在你的浏览器里，不上传服务器</span>
+        </p>
+      </div>
+
+      <div class="hero__visual">
+        <div class="hero__halo" aria-hidden="true"></div>
+        <div class="hero__orbit hero__orbit--one" aria-hidden="true"></div>
+        <div class="hero__orbit hero__orbit--two" aria-hidden="true"></div>
+        <img class="hero__flower hero__flower--a" src="./assets/species/月季.png" alt="" width="512" height="512" aria-hidden="true">
+        <img class="hero__flower hero__flower--b" src="./assets/species/风铃草.png" alt="" width="512" height="512" aria-hidden="true">
+        <img class="hero__flower hero__flower--c" src="./assets/species/冰凌花.png" alt="" width="512" height="512" aria-hidden="true">
+        <div class="hero__stamp" aria-hidden="true">
+          <span>星布谷地</span>
+          <strong>花种图鉴</strong>
+          <small>EST. 2026</small>
+        </div>
+        <div class="hero-progress" id="heroProgress" role="img" aria-label="已收集 0%，0 / 96">
+          <div class="progress-ring">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="progress-ring__track" cx="60" cy="60" r="52"></circle>
+              <circle class="progress-ring__fill" id="ringFill" cx="60" cy="60" r="52"></circle>
+            </svg>
+            <div class="progress-ring__center">
+              <strong id="heroPercent">0%</strong>
+              <small>COLLECTED</small>
+            </div>
+          </div>
+          <div class="hero-progress__copy">
+            <span class="hero-progress__label" id="heroProgressLabel">我的收集进度</span>
+            <strong class="hero-progress__count"><span id="heroCount">0</span><small>/ 96</small></strong>
+            <span class="hero-progress__note" id="heroProgressNote">第一朵花正等你点亮</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero__curve" aria-hidden="true"></div>
+  </header>
+
+  <section class="shared-banner" id="sharedBanner" aria-live="polite" hidden>
+    <div class="shared-banner__inner container">
+      <div class="shared-banner__icon" aria-hidden="true">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M12 20.5s-7-4.2-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10.5c0 5.8-7 10-7 10Z"/></svg>
+      </div>
+      <div class="shared-banner__copy">
+        <strong>你正在看一份好友分享的花册</strong>
+        <p id="sharedBannerText">合并进度不会删除你已经收集的花。</p>
+      </div>
+      <div class="shared-banner__actions">
+        <button class="btn btn--primary btn--small" id="mergeSharedBtn" type="button">合并到我的花册</button>
+        <button class="btn btn--quiet btn--small" id="leaveSharedBtn" type="button">看看我的</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="toolbar-wrap" id="toolbarWrap">
+    <div class="toolbar container">
+      <div class="region-tabs" id="regionTabs" role="group" aria-label="按地区筛选花种"></div>
+      <div class="toolbar__controls">
+        <label class="search-field" for="searchInput">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+          <input id="searchInput" type="search" placeholder="搜索花色、花系或配方…" autocomplete="off" spellcheck="false" aria-label="搜索花色、花系或配方">
+        </label>
+        <button class="filter-chip" id="hideCollectedBtn" type="button" aria-pressed="false">
+          <span class="filter-chip__check" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="m6 12 4 4 8-8"/></svg>
+          </span>
+          <span><span class="when-wide">只看</span>未收集</span>
+        </button>
+        <button class="reset-btn" id="resetBtn" type="button">
+          <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7m-8 0 .8 12.2A1.5 1.5 0 0 0 9.3 21h5.4a1.5 1.5 0 0 0 1.5-1.8L17 7M10 11v6m4-6v6"/></svg>
+          <span>清空</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main id="collection" tabindex="-1">
+    <section class="collection container" aria-labelledby="listTitle">
+      <header class="collection__head">
+        <div>
+          <p class="section-eyebrow" id="listEyebrow">ALL FLOWERS</p>
+          <h2 id="listTitle">全部花种</h2>
+        </div>
+        <p class="collection__summary" id="listSummary">共 96 种花色 · 已收集 0 种</p>
+      </header>
+
+      <div id="regionsRoot"></div>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <div class="empty-state__art" aria-hidden="true">
+          <img src="./assets/flowers/白雏菊.png" alt="" width="72" height="72">
+        </div>
+        <h3 id="emptyTitle">没有找到这朵花</h3>
+        <p id="emptyDesc">换个关键词或地区试试看。</p>
+        <button class="btn btn--primary btn--small" id="emptyResetBtn" type="button">清除筛选条件</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid container">
+      <div class="footer-brand">
+        <span class="footer-brand__mark" aria-hidden="true">
+          <img src="./assets/flowers/紫霞月季.png" alt="" width="34" height="34">
+        </span>
+        <div>
+          <strong>星布谷地 · 花种收集册</strong>
+          <p>把每一朵遇见的花，好好收进册子里。</p>
+        </div>
+      </div>
+      <div class="footer-block">
+        <h3>数据与配方</h3>
+        <p>花色、区域与 48 条杂交配方整理自玩家 Wiki；Wiki 尚未记录的 6 个杂交色已标记为「配方待考证」。</p>
+        <div class="footer-links">
+          <a href="https://xbgdwiki.com/#/page/%E6%A4%8D%E7%89%A9?t=%E8%8A%B1" target="_blank" rel="noopener noreferrer">植物 · 花 ↗</a>
+          <a href="https://xbgdwiki.com/#/page/%E6%9D%82%E4%BA%A4" target="_blank" rel="noopener noreferrer">杂交配方 ↗</a>
+        </div>
+      </div>
+      <div class="footer-block">
+        <h3>关于这本花册</h3>
+        <p>收集进度只保存在当前浏览器。发布到任意静态网页空间后，可以把带进度的花册发给好友，也可以把「好友自己统计」的链接发给他们，让每个人在自己的手机或电脑上记录进度。</p>
+        <p class="footer-meta">数据整理于 <span id="dataDate">2026-12-15</span> · 仅供玩家收藏使用</p>
+      </div>
+    </div>
+    <div class="footer-bottom container">
+      <span>星布谷地玩家向花种收集页</span>
+      <a href="#top">回到顶部 ↑</a>
+    </div>
+  </footer>
+
+  <button class="fab-share" id="fabShareBtn" type="button" aria-label="分享花册" title="分享花册">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0-12 4.5 4.5M12 3 7.5 7.5M5 13v5.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V13"/></svg>
+  </button>
+
+  <dialog class="modal" id="shareDialog" aria-labelledby="shareTitle">
+    <div class="modal__card share-modal">
+      <button class="modal__close" type="button" data-close-dialog aria-label="关闭分享窗口">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+      <p class="modal__eyebrow">SHARE THE BLOOMS</p>
+      <h2 id="shareTitle">把花册递给好友</h2>
+      <p class="modal__lead">选一种分享方式：让好友接着你的花册看，或者让好友开一本自己的花册。</p>
+
+      <div class="share-mode" id="shareMode" role="group" aria-label="分享方式">
+        <button class="share-mode__tab is-active" type="button" data-share-mode="progress" aria-pressed="true">分享我的进度</button>
+        <button class="share-mode__tab" type="button" data-share-mode="invite" aria-pressed="false">好友自己统计</button>
+      </div>
+      <p class="share-mode__hint" id="shareModeHint">好友会看到你此刻的收集进度，并可以一键合并进自己的花册。</p>
+
+      <div class="share-preview" id="sharePreview">
+        <div class="share-preview__flowers" aria-hidden="true">
+          <img src="./assets/flowers/紫霞月季.png" alt="" width="52" height="52">
+          <img src="./assets/flowers/星漫风铃草.png" alt="" width="52" height="52">
+          <img src="./assets/flowers/寒霜冰凌花.png" alt="" width="52" height="52">
+        </div>
+        <div class="share-preview__copy">
+          <span>我已收集</span>
+          <strong><span id="shareCount">0</span><small> / 96</small></strong>
+          <p id="shareProgressText">花册还是空的，先从第一朵开始吧。</p>
+        </div>
+      </div>
+
+      <label class="share-field-label" id="shareFieldLabel" for="shareLinkInput">我的进度链接</label>
+      <div class="share-link-row">
+        <input id="shareLinkInput" type="text" readonly autocomplete="off" spellcheck="false" aria-label="分享链接">
+        <button class="btn btn--primary btn--small" id="copyLinkBtn" type="button">复制链接</button>
+      </div>
+      <p class="share-warning" id="shareLocalWarning" hidden>
+        <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5m0 3.2v.1M10.3 4.7 2.7 18a1.8 1.8 0 0 0 1.6 2.7h15.4a1.8 1.8 0 0 0 1.6-2.7L13.7 4.7a2 2 0 0 0-3.4 0Z"/></svg>
+        <span>当前是本地文件模式，这条链接只能在这台电脑上打开。把整个文件夹发布到静态网站后，好友才能通过链接访问。</span>
+      </p>
+      <p class="share-note" id="shareNote">更新收集进度后，请重新打开分享窗口生成新链接。</p>
+
+      <div class="share-actions">
+        <button class="btn btn--outline btn--small" id="copyTextBtn" type="button">
+          <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8.5A2.5 2.5 0 0 1 11.5 6h5A2.5 2.5 0 0 1 19 8.5v5a2.5 2.5 0 0 1-2.5 2.5h-5A2.5 2.5 0 0 1 9 13.5v-5Z"/><path d="M15 16.5v.5A2.5 2.5 0 0 1 12.5 19.5h-5A2.5 2.5 0 0 1 5 17v-5A2.5 2.5 0 0 1 7.5 9.5H8"/></svg>
+          <span>复制文案</span>
+        </button>
+        <button class="btn btn--outline btn--small" id="systemShareBtn" type="button">
+          <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="18" cy="19" r="2"/><path d="m8 11 8-5m-8 7 8 5"/></svg>
+          <span>系统分享</span>
+        </button>
+        <a class="btn btn--quiet btn--small" id="previewShareLink" href="#" target="_blank" rel="noopener">
+          <span id="previewShareLabel">预览好友视角</span>
+          <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m0 0H8m9 0v9"/></svg>
+        </a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="resetDialog" aria-labelledby="resetTitle">
+    <div class="modal__card modal__card--small">
+      <button class="modal__close" type="button" data-close-dialog aria-label="关闭清空确认窗口">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+      <p class="modal__eyebrow">START AGAIN</p>
+      <h2 id="resetTitle">清空这本花册？</h2>
+      <p class="modal__lead" id="resetDialogText">这会移除你记录的全部花色。</p>
+      <div class="modal__actions">
+        <button class="btn btn--outline" type="button" data-close-dialog>保留收集</button>
+        <button class="btn btn--danger" id="confirmResetBtn" type="button">清空花册</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <noscript>
+    <div class="noscript">这本花册需要启用 JavaScript 才能记录收集进度，请启用后刷新页面。</div>
+  </noscript>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
